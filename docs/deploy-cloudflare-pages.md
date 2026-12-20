@@ -19,8 +19,11 @@ pilih repository `oliferosadana/Pos-lo`, lalu isi:
 | Build output directory | `dist` |
 
 Repo sudah berisi `wrangler.toml` dengan `pages_build_output_dir = "dist"`,
-`.nvmrc` Node 22, `public/_redirects` untuk SPA fallback, dan
-`public/_headers` untuk header keamanan/cache PWA.
+`.nvmrc` Node 22 dan `public/_headers` untuk header keamanan/cache PWA.
+Fallback SPA memakai `not_found_handling = "single-page-application"` pada
+konfigurasi static assets; jangan menambahkan aturan `_redirects`
+`/* /index.html 200`, karena Workers static assets menolaknya sebagai
+infinite loop.
 
 ## Environment variable
 
@@ -78,8 +81,8 @@ Perintah manual tetap membutuhkan `VITE_SUPABASE_URL` dan
 ## Checklist setelah deploy pertama
 
 1. Buka URL Pages; aplikasi tidak boleh menampilkan layar setup Supabase.
-2. Daftar/masuk, onboarding usaha, lalu muat ulang halaman di rute dalam
-   aplikasi untuk memastikan SPA fallback bekerja.
+2. Daftar/masuk, onboarding usaha, lalu muat ulang halaman untuk memastikan
+   aplikasi dan sesi tetap termuat.
 3. Cek manifest dan service worker termuat, lalu pasang PWA di perangkat pilot.
 4. Uji transaksi online, mode offline, lalu sinkronisasi saat online kembali.
 5. Uji barcode kamera/scanner dan cetak struk di perangkat pilot.
@@ -99,3 +102,10 @@ Bila targetnya khusus domain `pages.dev`, buat project baru lewat
 **Workers & Pages → Create → Pages → Connect to Git**. Pada Pages Git
 integration tidak ada deploy command terpisah: cukup build command
 `npm run build` dan build output directory `dist`.
+
+## Troubleshooting: `Infinite loop detected` pada `_redirects`
+
+Aturan `/* /index.html 200` tidak dipakai di repo ini. Pada Workers static
+assets aturan itu ditolak (code 100324) karena `/index` dinormalisasi lalu
+memicu aturan yang sama; fallback SPA sudah ditangani
+`not_found_handling = "single-page-application"` di `wrangler.toml`.

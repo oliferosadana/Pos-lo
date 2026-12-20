@@ -103,7 +103,8 @@ npm run build
 
 Repo sudah disiapkan untuk Cloudflare Pages: `wrangler.toml`
 (`pages_build_output_dir = "dist"`), `.nvmrc` Node 22, SPA fallback
-`public/_redirects`, dan header keamanan/cache `public/_headers`.
+header keamanan/cache `public/_headers`, dan fallback SPA
+`not_found_handling` untuk static assets.
 
 Pengaturan integrasi Git di Cloudflare Pages:
 
