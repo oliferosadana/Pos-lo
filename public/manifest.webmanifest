@@ -1,0 +1,16 @@
+{
+  "name": "LONgasir Point of Sale",
+  "short_name": "LONgasir",
+  "description": "Ngasir lebih rapi, usaha lebih berdaya.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1A2656",
+  "theme_color": "#1A2656",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
