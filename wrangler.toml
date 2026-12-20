@@ -1,0 +1,7 @@
+# Konfigurasi Cloudflare Pages untuk LONgasir.
+# Deploy utama lewat integrasi Git Cloudflare Pages ke repo GitHub Pos-lo.
+# Variabel VITE_* diisi di dashboard Cloudflare Pages (Production dan Preview),
+# bukan di file ini, karena nilainya ditanam ke bundle saat build.
+name = "longasir-pos"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"

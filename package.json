@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b --pretty false",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy:pages": "wrangler pages deploy dist --project-name longasir-pos"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
@@ -28,5 +29,8 @@
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

@@ -57,7 +57,7 @@ atomik `security definer` dengan validasi role dan harga dihitung dari database.
 - React + Vite + TypeScript (strict), CSS sendiri tanpa library UI berat
 - Supabase (Postgres + Auth + RLS) lewat `@supabase/supabase-js`
 - PWA: manifest + service worker (app shell; API Supabase tidak di-cache)
-- Deploy: Docker + nginx (siap Dokploy), CI GitHub Actions
+- Deploy: Cloudflare Pages (utama) atau Docker + nginx di Dokploy; CI GitHub Actions
 
 ## Menyiapkan Supabase
 
@@ -98,6 +98,25 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+## Deploy ke Cloudflare Pages
+
+Repo sudah disiapkan untuk Cloudflare Pages: `wrangler.toml`
+(`pages_build_output_dir = "dist"`), `.nvmrc` Node 22, SPA fallback
+`public/_redirects`, dan header keamanan/cache `public/_headers`.
+
+Pengaturan integrasi Git di Cloudflare Pages:
+
+- Repository: `oliferosadana/Pos-lo`, production branch `main`
+- Framework preset: Vite, root directory `/`
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Environment variable Production dan Preview:
+  `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`
+
+Setelah URL Pages/domain final diketahui, atur Site URL dan Redirect URLs di
+Supabase Auth. Panduan lengkap dan checklist ada di
+[`docs/deploy-cloudflare-pages.md`](docs/deploy-cloudflare-pages.md).
 
 ## Deploy ke Dokploy
 
