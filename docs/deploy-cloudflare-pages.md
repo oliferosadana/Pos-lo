@@ -84,3 +84,18 @@ Perintah manual tetap membutuhkan `VITE_SUPABASE_URL` dan
 4. Uji transaksi online, mode offline, lalu sinkronisasi saat online kembali.
 5. Uji barcode kamera/scanner dan cetak struk di perangkat pilot.
 6. Pastikan tenant kedua tidak melihat data tenant pertama.
+
+## Troubleshooting: `Missing entry-point to Worker script`
+
+Bila log menunjukkan `Executing user deploy command: npx wrangler deploy`,
+project dibuat sebagai **Workers Builds**, bukan Pages Git integration. Build
+Vite-nya sendiri sudah berhasil; yang gagal hanya perintah deploy Worker.
+
+Repo menyertakan konfigurasi `[assets]` di `wrangler.toml`, jadi project
+Workers tersebut dapat di-retry dan akan melayani `dist` sebagai static assets
+SPA di domain `workers.dev`.
+
+Bila targetnya khusus domain `pages.dev`, buat project baru lewat
+**Workers & Pages → Create → Pages → Connect to Git**. Pada Pages Git
+integration tidak ada deploy command terpisah: cukup build command
+`npm run build` dan build output directory `dist`.

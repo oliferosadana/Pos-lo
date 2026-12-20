@@ -5,3 +5,9 @@
 name = "longasir-pos"
 compatibility_date = "2025-01-01"
 pages_build_output_dir = "dist"
+
+# Kompatibilitas bila project terlanjur dibuat sebagai Workers Builds:
+# `npx wrangler deploy` melayani dist sebagai static assets SPA.
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
